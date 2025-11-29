@@ -6,6 +6,10 @@ import { ConfigModule } from '@nestjs/config';
 import { DATA_SOURCE_OPTIONS } from './database/data-source-options';
 import { AuthModule } from './auth/auth.module';
 import { UsersModule } from './users/users.module';
+import { TeamsModule } from './teams/teams.module';
+import { CarsModule } from './cars/cars.module';
+import { PilotsModule } from './pilots/pilots.module';
+import { FileUploadModule } from './file-upload/file-upload.module';
 
 @Module({
   imports: [
@@ -15,6 +19,10 @@ import { UsersModule } from './users/users.module';
     }),
     AuthModule,
     UsersModule,
+    TeamsModule,
+    CarsModule,
+    PilotsModule,
+    FileUploadModule,
   ],
   controllers: [AppController],
   providers: [AppService],

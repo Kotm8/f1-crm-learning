@@ -12,7 +12,7 @@ import { Repository } from 'typeorm';
 export class AuthService {
   constructor(private usersService: UsersService, private jwtService: JwtService, 
     @InjectRepository(User)
-    private userRepo: Repository<User>, ) { }
+    private userRepository: Repository<User>, ) { }
 
   async login(dto: LoginUserDto): Promise<{ access_token: string }> {
     const user = await this.usersService.findOne(dto.username);
@@ -39,13 +39,13 @@ export class AuthService {
     
 		const hashedPassword = await bcrypt.hash(dto.password, 10);
 
-    const user = this.userRepo.create({
+    const user = this.userRepository.create({
 			username: dto.username,
       role: dto.role,
 			password: hashedPassword,
 		});
-    await this.userRepo.save(user); 
-    //TODO can return login like or something like that
+    await this.userRepository.save(user); 
+    
     return {
       message: 'User registered successfully',
       username: dto.username,
