@@ -10,6 +10,14 @@ async function bootstrap() {
     .setDescription('')
     .setVersion('1.0')
     .addTag('crm')
+    .addBearerAuth(
+      {
+        type: 'http',
+        scheme: 'bearer',
+        bearerFormat: 'JWT',
+      },
+      'jwt',
+    )
     .build();
   const documentFactory = () => SwaggerModule.createDocument(app, config);
   SwaggerModule.setup('api', app, documentFactory);
