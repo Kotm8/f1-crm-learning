@@ -6,7 +6,7 @@ import { Team } from 'src/modules/teams/entities/team.entity';
 import { Pilot } from 'src/modules/pilots/entities/pilot.entity';
 import { Car } from './entities/car.entity';
 import { JwtAuthGuard } from 'src/common/guards/jwt-auth.guard';
-import { RolesGuard } from 'src/modules/auth/roles.guard';
+import { RolesGuard } from 'src/common/guards/roles.guard';
 import { CreateCarDto } from './dto/create-car.dto';
 
 const mockRepo = () => ({
@@ -82,7 +82,7 @@ describe('CarsController', () => {
   it('should return one car', async () => {
     mockCarsService.findOne.mockResolvedValue({ id: 3 });
 
-    const result = await controller.findOne('3');
+    const result = await controller.findOne(3);
 
     expect(mockCarsService.findOne).toHaveBeenCalledWith(3);
     expect(result).toEqual({ id: 3 });
@@ -92,7 +92,7 @@ describe('CarsController', () => {
 
     mockCarsService.update.mockResolvedValue({ id: 5, ...dto });
 
-    const result = await controller.update('5', dto);
+    const result = await controller.update(5, dto);
 
     expect(mockCarsService.update).toHaveBeenCalledWith(5, dto);
     expect(result).toEqual({ id: 5, ...dto });
@@ -100,7 +100,7 @@ describe('CarsController', () => {
   it('should remove a car', async () => {
     mockCarsService.remove.mockResolvedValue({ affected: 1 });
 
-    const result = await controller.remove('7');
+    const result = await controller.remove(7);
 
     expect(mockCarsService.remove).toHaveBeenCalledWith(7);
     expect(result).toEqual({ affected: 1 });

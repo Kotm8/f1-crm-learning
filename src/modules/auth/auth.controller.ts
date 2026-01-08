@@ -3,7 +3,7 @@ import { AuthService } from './auth.service';
 import { CreateUserRequestDto, UserRole } from './dto/create-user.request.dto';
 import { LoginUserRequestDto } from './dto/login-user.request.dto';
 import { LoginUserResponseDto } from './dto/login-user.response.dto';
-import { RolesGuard } from './roles.guard';
+import { RolesGuard } from '../../common/guards/roles.guard';
 import { Roles } from '../../common/decorators/roles.decorator';
 import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard';
 import { ApiBearerAuth, ApiOkResponse, ApiBody, ApiTags, ApiOperation } from '@nestjs/swagger';

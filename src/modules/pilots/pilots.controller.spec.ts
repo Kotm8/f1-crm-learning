@@ -3,7 +3,7 @@ import { PilotsController } from './pilots.controller';
 import { PilotsService } from './pilots.service';
 import { FileUploadService } from 'src/modules/file-upload/file-upload.service';
 import { JwtAuthGuard } from 'src/common/guards/jwt-auth.guard';
-import { RolesGuard } from 'src/modules/auth/roles.guard';
+import { RolesGuard } from 'src/common/guards/roles.guard';
 import { BadRequestException } from '@nestjs/common';
 
 const mockPilotsService = {
@@ -114,7 +114,7 @@ describe('PilotsController', () => {
     const pilot = { id: 3 };
     mockPilotsService.findOne.mockResolvedValue(pilot);
 
-    const result = await controller.findOne('3');
+    const result = await controller.findOne(3);
 
     expect(mockPilotsService.findOne).toHaveBeenCalledWith(3);
     expect(result).toEqual(pilot);
@@ -125,7 +125,7 @@ describe('PilotsController', () => {
 
     mockPilotsService.update.mockResolvedValue({ id: 5, ...dto });
 
-    const result = await controller.update('5', dto);
+    const result = await controller.update(5, dto);
 
     expect(mockPilotsService.update).toHaveBeenCalledWith(5, dto);
     expect(result).toEqual({ id: 5, ...dto });
@@ -134,7 +134,7 @@ describe('PilotsController', () => {
   it('should remove a pilot', async () => {
     mockPilotsService.remove.mockResolvedValue({ message: 'Pilot removed' });
 
-    const result = await controller.remove('7');
+    const result = await controller.remove(7);
 
     expect(mockPilotsService.remove).toHaveBeenCalledWith(7);
     expect(result).toEqual({ message: 'Pilot removed' });

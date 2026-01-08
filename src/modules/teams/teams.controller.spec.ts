@@ -3,7 +3,7 @@ import { TeamsController } from './teams.controller';
 import { TeamsService } from './teams.service';
 import { FileUploadService } from 'src/modules/file-upload/file-upload.service';
 import { JwtAuthGuard } from 'src/common/guards/jwt-auth.guard';
-import { RolesGuard } from 'src/modules/auth/roles.guard';
+import { RolesGuard } from 'src/common/guards/roles.guard';
 import { BadRequestException } from '@nestjs/common';
 
 const mockTeamsService = {

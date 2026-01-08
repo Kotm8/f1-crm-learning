@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { ConflictException, Injectable, NotFoundException } from '@nestjs/common';
 import { CreateCarDto } from './dto/create-car.dto';
 import { UpdateCarDto } from './dto/update-car.dto';
 import { InjectRepository } from '@nestjs/typeorm';
@@ -21,6 +21,17 @@ export class CarsService {
   ) { }
 
   async create(createCarDto: CreateCarDto) {
+
+    const team = await this.teamRepository.findOne({ where: { id: createCarDto.teamId } });
+    if (!team) throw new NotFoundException(`Team with ID ${createCarDto.teamId} not found`);
+
+    const pilot = await this.pilotRepository.findOne({ where: { id: createCarDto.pilotId }, relations: ['car'] });
+    if (!pilot) throw new NotFoundException(`Pilot with ID ${createCarDto.pilotId} not found`);
+
+    if (pilot.car) {
+      throw new ConflictException(`Pilot with ID ${pilot.id} already has a car (carId=${pilot.car.id})`);
+    }
+    
     const car = await this.carRepository.save({
       name: createCarDto.name,
       code: createCarDto.code,
@@ -28,9 +39,8 @@ export class CarsService {
       team: { id: createCarDto.teamId }
     });
 
-    await this.pilotRepository.update(createCarDto.pilotId, {
-      car: car,
-    });
+    pilot.car = car;
+    await this.pilotRepository.save(pilot);
 
     return car;
   }
@@ -71,7 +81,9 @@ export class CarsService {
       relations: ['pilot'],
     });
 
-    if (!car) throw new NotFoundException('Car not found');
+    if (!car) {
+      throw new NotFoundException(`Car with ID ${id} not found`);
+    }
 
     if (car.pilot) {
       await this.pilotRepository.update(car.pilot.id, {
