@@ -16,6 +16,7 @@ export class CreateUserRequestDto {
     @IsString()
     @Length(1, 128)
     username: string;
+    
     @ApiProperty({
         description: 'Role assigned to the user',
         enum: UserRole,

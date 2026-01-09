@@ -10,6 +10,8 @@ import { TeamsModule } from './modules/teams/teams.module';
 import { CarsModule } from './modules/cars/cars.module';
 import { PilotsModule } from './modules/pilots/pilots.module';
 import { FileUploadModule } from './modules/file-upload/file-upload.module';
+import { TracksModule } from './modules/tracks/tracks.module';
+import { SeasonsModule } from './modules/seasons/seasons.module';
 
 @Module({
   imports: [
@@ -23,6 +25,8 @@ import { FileUploadModule } from './modules/file-upload/file-upload.module';
     CarsModule,
     PilotsModule,
     FileUploadModule,
+    TracksModule,
+    SeasonsModule,
   ],
   controllers: [AppController],
   providers: [AppService],

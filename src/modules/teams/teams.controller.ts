@@ -13,7 +13,7 @@ import { FileUploadService } from 'src/modules/file-upload/file-upload.service';
 
 
 @ApiTags('teams')
-@ApiBearerAuth()
+@ApiBearerAuth('jwt')
 @Controller('teams')
 @UseGuards(JwtAuthGuard, RolesGuard)
 export class TeamsController {
@@ -21,7 +21,6 @@ export class TeamsController {
 		private readonly fileUploadService: FileUploadService,) { }
 
 	@Post()
-	@ApiBearerAuth('jwt')
 	@ApiOperation({
 		summary: 'Create a new team (ADMIN ONLY)',
 	})
@@ -31,7 +30,6 @@ export class TeamsController {
 	}
 
 	@Get()
-	@ApiBearerAuth('jwt')
 	@ApiOperation({
 		summary: 'Find all teams',
 	})
@@ -41,9 +39,8 @@ export class TeamsController {
 	}
 
 	@Get(':id')
-	@ApiBearerAuth('jwt')
 	@ApiOperation({
-		summary: 'Find 1 team by team',
+		summary: 'Find 1 team by id',
 	})
 	@Roles(UserRole.ADMIN, UserRole.USER)
 	findOne(@Param('id', ParseIntPipe) id: number) {
@@ -51,9 +48,8 @@ export class TeamsController {
 	}
 
 	@Patch(':id')
-	@ApiBearerAuth('jwt')
 	@ApiOperation({
-		summary: 'Update a team (ADMIN ONLY)',
+		summary: 'Update a team by id (ADMIN ONLY)',
 	})
 	@Roles(UserRole.ADMIN)
 	update(@Param('id', ParseIntPipe) id: number, @Body() updateTeamDto: UpdateTeamDto) {
@@ -61,9 +57,8 @@ export class TeamsController {
 	}
 
 	@Delete(':id')
-	@ApiBearerAuth('jwt')
 	@ApiOperation({
-		summary: 'Remove a team (ADMIN ONLY)',
+		summary: 'Remove a team by id (ADMIN ONLY)',
 	})
 	@Roles(UserRole.ADMIN)
 	remove(@Param('id', ParseIntPipe) id: number) {
@@ -72,7 +67,6 @@ export class TeamsController {
 
 
 	@Post(':id/logo')
-	@ApiBearerAuth('jwt')
 	@ApiOperation({
 		summary: 'Add a logo to a team (ADMIN ONLY)',
 	})
