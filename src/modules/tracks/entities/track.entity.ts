@@ -22,7 +22,7 @@ export class Track {
     @Column()
     yearAdded: number;
 
-    @Column()
+    @Column({ type: 'decimal', precision: 5, scale: 3 })
     lengthKm: number;
 
     @Column()

@@ -12,6 +12,7 @@ import { PilotsModule } from './modules/pilots/pilots.module';
 import { FileUploadModule } from './modules/file-upload/file-upload.module';
 import { TracksModule } from './modules/tracks/tracks.module';
 import { SeasonsModule } from './modules/seasons/seasons.module';
+import { SeasonStandingModule } from './modules/season-standings/season-standings.module';
 
 @Module({
   imports: [
@@ -27,6 +28,7 @@ import { SeasonsModule } from './modules/seasons/seasons.module';
     FileUploadModule,
     TracksModule,
     SeasonsModule,
+    SeasonStandingModule,
   ],
   controllers: [AppController],
   providers: [AppService],
